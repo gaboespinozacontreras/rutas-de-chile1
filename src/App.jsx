@@ -634,18 +634,102 @@ export default function App() {
               </button>
 
               <h2>
-                {seccion === 'credenciales'
-                  ? 'Credenciales QR'
-                  : seccion === 'fotografias'
-                    ? 'Fotografías'
-                    : 'Auditoría'}
-              </h2>
+                
+{seccion === 'credenciales' ? (
+  <div className="aviso-formulario">
+    <button
+      className="volver"
+      onClick={() => setSeccion('inicio')}
+    >
+      <ArrowLeft size={18} /> Volver
+    </button>
 
-              <p>
-                Este módulo será implementado en la siguiente etapa.
-              </p>
+    <h2>Credenciales QR</h2>
+    <p>Genera credenciales digitales individuales para los trabajadores.</p>
+
+    <div className="lista-trabajadores">
+      {trabajadores.map((trabajador) => {
+        const credencial = [...credenciales]
+          .reverse()
+          .find((c) => c.trabajador_id === trabajador.id);
+
+        const enlace = credencial
+          ? `${window.location.origin}/verificar?token=${credencial.token}`
+          : '';
+
+        return (
+          <div className="trabajador" key={trabajador.id}>
+            <div className="datos-trabajador">
+              <strong>{trabajador.nombre}</strong>
+              <p>RUT: {trabajador.rut}</p>
             </div>
-          )}
+
+            {credencial && (
+              <div style={{ margin: '15px 0' }}>
+                <QRCodeSVG value={enlace} size={180} />
+                <p>Credencial generada</p>
+              </div>
+            )}
+
+            <button
+              className="boton-principal"
+              onClick={async () => {
+                try {
+                  const token = crypto.randomUUID();
+
+                  const { data, error } = await supabase
+                    .from('credenciales')
+                    .insert({
+                      trabajador_id: trabajador.id,
+                      token,
+                      revocada: false
+                    })
+                    .select()
+                    .single();
+
+                  if (error) throw error;
+
+                  setCredenciales((actuales) => [
+                    ...actuales,
+                    data
+                  ]);
+
+                  alert('¡Credencial QR creada correctamente!');
+                } catch (error) {
+                  alert('Error al crear la credencial: ' + error.message);
+                }
+              }}
+            >
+              <QrCode size={18} />
+              Generar QR
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+) : seccion !== 'inicio' &&
+  seccion !== 'trabajadores' && (
+    <div className="aviso-formulario">
+      <button
+        className="volver"
+        onClick={() => setSeccion('inicio')}
+      >
+        <ArrowLeft size={18} /> Volver
+      </button>
+
+      <h2>
+        {seccion === 'fotografias'
+          ? 'Fotografías'
+          : 'Auditoría'}
+      </h2>
+
+      <p>
+        Este módulo será implementado en la siguiente etapa.
+      </p>
+    </div>
+)}
+                
 
       </main>
 

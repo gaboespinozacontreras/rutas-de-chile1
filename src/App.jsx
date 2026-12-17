@@ -2,16 +2,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import {
-  ShieldCheck,
-  LogIn,
-  LogOut,
-  Users,
-  QrCode,
-  Camera,
-  ClipboardList,
-  LoaderCircle,
-  Menu,
-  X
+  ShieldCheck, LogIn, LogOut, Users, QrCode,
+  Camera, ClipboardList, Plus, Search, Pencil,
+  Trash2, X, Save, LoaderCircle, ArrowLeft, Home
 } from 'lucide-react'
 
 export default function App() {
@@ -21,276 +14,434 @@ export default function App() {
   const [password, setPassword] = useState('')
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
-  const [seccion, setSeccion] = useState('Inicio')
-  const [menuAbierto, setMenuAbierto] = useState(false)
+  const [seccion, setSeccion] = useState('inicio')
+  const [trabajadores, setTrabajadores] = useState([])
+  const [busqueda, setBusqueda] = useState('')
+  const [guardando, setGuardando] = useState(false)
+  const [editando, setEditando] = useState(null)
+  const [foto, setFoto] = useState(null)
+  const [formulario, setFormulario] = useState({
+    nombre: '', rut: '', cargo: '', patente: '', activo: true
+  })
 
-  async function comprobarUsuario(usuario) {
-    if (!usuario) {
-      setSession(null)
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session)
+      setCargando(false)
+    })
+
+    const { data } = supabase.auth.onAuthStateChange(
+      (_evento, nuevaSesion) => {
+        setSession(nuevaSesion)
+      }
+    )
+
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  useEffect(() => {
+    if (session?.user) cargarPerfil(session.user)
+    else {
       setPerfil(null)
       setCargando(false)
-      return
     }
+  }, [session])
 
-    setSession(usuario)
-
+  async function cargarPerfil(usuario) {
     const { data, error } = await supabase
       .from('perfiles')
       .select('nombre, rol')
       .eq('id', usuario.id)
       .single()
 
-    if (error || !data || data.rol !== 'admin') {
-      setPerfil(null)
-      setError('Este usuario no tiene permisos de administrador.')
+    if (error || data?.rol !== 'admin') {
+      setError('Tu usuario no tiene permisos de administrador.')
       await supabase.auth.signOut()
-      setSession(null)
-      setCargando(false)
       return
     }
 
     setPerfil(data)
-    setError('')
     setCargando(false)
   }
 
-  useEffect(() => {
-    let activo = true
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (activo) comprobarUsuario(data.session?.user)
-    })
-
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, nuevaSesion) => {
-        if (activo) {
-          setTimeout(() => {
-            if (activo) comprobarUsuario(nuevaSesion?.user)
-          }, 0)
-        }
-      }
-    )
-
-    return () => {
-      activo = false
-      listener.subscription.unsubscribe()
-    }
-  }, [])
-
   async function iniciarSesion(e) {
     e.preventDefault()
-    setCargando(true)
     setError('')
+    setCargando(true)
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: correo.trim(),
+    const { error } = await supabase.auth.signInWithPassword({
+      email: correo,
       password
     })
 
     if (error) {
       setError('No se pudo iniciar sesión. Revisa tu correo y contraseña.')
       setCargando(false)
-      return
     }
-
-    await comprobarUsuario(data.user)
   }
 
   async function cerrarSesion() {
     await supabase.auth.signOut()
-    setSession(null)
     setPerfil(null)
-    setSeccion('Inicio')
+    setSession(null)
+    setSeccion('inicio')
   }
 
-  const opciones = [
-    { nombre: 'Inicio', icono: ShieldCheck },
-    { nombre: 'Trabajadores', icono: Users },
-    { nombre: 'Credenciales QR', icono: QrCode },
-    { nombre: 'Fotografías', icono: Camera },
-    { nombre: 'Auditoría', icono: ClipboardList }
-  ]
+  async function cargarTrabajadores() {
+    const { data, error } = await supabase
+      .from('trabajadores')
+      .select('*')
+      .order('nombre', { ascending: true })
+
+    if (error) {
+      setError('No se pudieron cargar los trabajadores: ' + error.message)
+      return
+    }
+
+    setTrabajadores(data || [])
+  }
+
+  useEffect(() => {
+    if (perfil && seccion === 'trabajadores') cargarTrabajadores()
+  }, [perfil, seccion])
+
+  function nuevoTrabajador() {
+    setFormulario({
+      nombre: '', rut: '', cargo: '', patente: '', activo: true
+    })
+    setFoto(null)
+    setEditando(null)
+  }
+
+  function editarTrabajador(t) {
+    setFormulario({
+      nombre: t.nombre || '',
+      rut: t.rut || '',
+      cargo: t.cargo || '',
+      patente: t.patente || '',
+      activo: t.activo
+    })
+    setFoto(null)
+    setEditando(t.id)
+  }
+
+  async function guardarTrabajador(e) {
+    e.preventDefault()
+    setGuardando(true)
+    setError('')
+
+    try {
+      let fotografia = null
+
+      if (editando) {
+        const anterior = trabajadores.find(t => t.id === editando)
+        fotografia = anterior?.fotografia || null
+      }
+
+      if (foto) {
+        const extension = foto.name.split('.').pop()
+        const ruta = `${crypto.randomUUID()}.${extension}`
+
+        const { error: errorFoto } = await supabase.storage
+          .from('fotos-trabajadores')
+          .upload(ruta, foto, { upsert: true })
+
+        if (errorFoto) throw errorFoto
+
+        const { data } = supabase.storage
+          .from('fotos-trabajadores')
+          .getPublicUrl(ruta)
+
+        fotografia = data.publicUrl
+      }
+
+      const registro = {
+        nombre: formulario.nombre.trim(),
+        rut: formulario.rut.trim(),
+        cargo: formulario.cargo.trim(),
+        patente: formulario.patente.trim(),
+        activo: formulario.activo,
+        fotografia
+      }
+
+      let resultado
+
+      if (editando) {
+        resultado = await supabase
+          .from('trabajadores')
+          .update(registro)
+          .eq('id', editando)
+      } else {
+        resultado = await supabase
+          .from('trabajadores')
+          .insert(registro)
+      }
+
+      if (resultado.error) throw resultado.error
+
+      await supabase.from('auditoria').insert({
+        usuario_id: session.user.id,
+        accion: editando ? 'TRABAJADOR_EDITADO' : 'TRABAJADOR_CREADO',
+        detalle: { nombre: registro.nombre, rut: registro.rut }
+      })
+
+      setEditando(null)
+      setFoto(null)
+      await cargarTrabajadores()
+      alert(editando ? 'Trabajador actualizado.' : 'Trabajador registrado.')
+    } catch (err) {
+      setError(err.message || 'Ocurrió un error al guardar.')
+    } finally {
+      setGuardando(false)
+    }
+  }
+
+  async function eliminarTrabajador(t) {
+    if (!confirm(`¿Eliminar a ${t.nombre}? Esta acción no se puede deshacer.`)) return
+
+    const { error } = await supabase
+      .from('trabajadores')
+      .delete()
+      .eq('id', t.id)
+
+    if (error) {
+      setError('No se pudo eliminar: ' + error.message)
+      return
+    }
+
+    await supabase.from('auditoria').insert({
+      usuario_id: session.user.id,
+      accion: 'TRABAJADOR_ELIMINADO',
+      detalle: { nombre: t.nombre }
+    })
+
+    await cargarTrabajadores()
+  }
+
+  const filtrados = trabajadores.filter(t =>
+    `${t.nombre} ${t.rut} ${t.cargo} ${t.patente}`
+      .toLowerCase()
+      .includes(busqueda.toLowerCase())
+  )
 
   if (cargando) {
-    return (
-      <div className="loading-screen">
-        <LoaderCircle className="spinner" size={38} />
-        <p>Conectando con Rutas de Chile...</p>
-      </div>
-    )
+    return <div className="pantalla-carga">
+      <LoaderCircle className="girando" size={35} />
+      <p>Conectando con RUTAS DE CHILE...</p>
+    </div>
   }
 
   if (!session || !perfil) {
     return (
-      <main className="login-page">
-        <form className="login-card" onSubmit={iniciarSesion}>
-          <div className="login-logo">
-            <ShieldCheck size={42} />
-          </div>
-
+      <div className="login-fondo">
+        <form className="login-caja" onSubmit={iniciarSesion}>
+          <ShieldCheck size={55} color="#2160a5" />
           <h1>RUTAS DE CHILE</h1>
-          <p className="subtitle">
-            Plataforma de administración de trabajadores y credenciales QR
-          </p>
+          <p>Plataforma de administración de trabajadores y credenciales QR</p>
 
-          <label htmlFor="correo">Correo electrónico</label>
-          <input
-            id="correo"
-            type="email"
-            placeholder="admin@ejemplo.cl"
-            value={correo}
-            onChange={e => setCorreo(e.target.value)}
-            required
-          />
+          <label>Correo electrónico</label>
+          <input type="email" value={correo}
+            onChange={e => setCorreo(e.target.value)} required />
 
-          <label htmlFor="password">Contraseña</label>
-          <input
-            id="password"
-            type="password"
-            placeholder="Ingresa tu contraseña"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            required
-          />
+          <label>Contraseña</label>
+          <input type="password" value={password}
+            onChange={e => setPassword(e.target.value)} required />
 
-          {error && <div className="error-message">{error}</div>}
+          {error && <div className="mensaje-error">{error}</div>}
 
-          <button className="login-button" type="submit" disabled={cargando}>
-            <LogIn size={19} />
-            Iniciar sesión
+          <button className="boton-principal" disabled={cargando}>
+            <LogIn size={19} /> Iniciar sesión
           </button>
-
-          <p className="security-note">
-            <ShieldCheck size={15} />
-            Acceso exclusivo para administradores
-          </p>
+          <small>Acceso exclusivo para administradores</small>
         </form>
-      </main>
+      </div>
     )
   }
 
   return (
-    <div className="dashboard">
-      <header className="topbar">
-        <div className="brand">
-          <ShieldCheck size={30} />
+    <div className="aplicacion">
+      <header className="barra-superior">
+        <div className="marca">
+          <ShieldCheck size={38} />
           <div>
             <strong>RUTAS DE CHILE</strong>
-            <small>Panel administrativo</small>
+            <span>Panel administrativo</span>
           </div>
         </div>
-
-        <button
-          className="menu-button"
-          onClick={() => setMenuAbierto(!menuAbierto)}
-          aria-label="Abrir menú"
-        >
-          {menuAbierto ? <X /> : <Menu />}
+        <button className="boton-salir" onClick={cerrarSesion}>
+          <LogOut size={20} /> Salir
         </button>
       </header>
 
-      <div className="dashboard-layout">
-        <aside className={`sidebar ${menuAbierto ? 'open' : ''}`}>
-          <div className="admin-info">
-            <ShieldCheck size={25} />
-            <div>
-              <strong>{perfil.nombre || 'Administrador'}</strong>
-              <small>Administrador</small>
+      <nav className="menu-principal">
+        <button onClick={() => setSeccion('inicio')}>
+          <Home size={19} /> Inicio
+        </button>
+        <button onClick={() => { setSeccion('trabajadores'); setError('') }}>
+          <Users size={19} /> Trabajadores
+        </button>
+        <button onClick={() => setSeccion('credenciales')}>
+          <QrCode size={19} /> Credenciales QR
+        </button>
+        <button onClick={() => setSeccion('fotografias')}>
+          <Camera size={19} /> Fotografías
+        </button>
+        <button onClick={() => setSeccion('auditoria')}>
+          <ClipboardList size={19} /> Auditoría
+        </button>
+      </nav>
+
+      <main className="contenido">
+        {seccion === 'inicio' && (
+          <>
+            <h1>Inicio</h1>
+            <p>Bienvenido al sistema de administración.</p>
+            <div className="estado-conectado">● Sistema conectado</div>
+            <div className="tarjetas">
+              <button onClick={() => setSeccion('trabajadores')}>
+                <Users size={32} /><h2>Trabajadores</h2>
+                <p>Administración de personal</p>
+              </button>
+              <button onClick={() => setSeccion('credenciales')}>
+                <QrCode size={32} /><h2>Credenciales QR</h2>
+                <p>Identificación digital</p>
+              </button>
+              <button onClick={() => setSeccion('fotografias')}>
+                <Camera size={32} /><h2>Fotografías</h2>
+                <p>Imágenes de trabajadores</p>
+              </button>
+              <button onClick={() => setSeccion('auditoria')}>
+                <ClipboardList size={32} /><h2>Auditoría</h2>
+                <p>Registro de actividades</p>
+              </button>
             </div>
-          </div>
+          </>
+        )}
 
-          <nav>
-            {opciones.map(opcion => {
-              const Icono = opcion.icono
-
-              return (
-                <button
-                  key={opcion.nombre}
-                  className={seccion === opcion.nombre ? 'active' : ''}
-                  onClick={() => {
-                    setSeccion(opcion.nombre)
-                    setMenuAbierto(false)
-                  }}
-                >
-                  <Icono size={20} />
-                  {opcion.nombre}
-                </button>
-              )
-            })}
-          </nav>
-
-          <button className="logout-button" onClick={cerrarSesion}>
-            <LogOut size={19} />
-            Cerrar sesión
-          </button>
-        </aside>
-
-        <main className="main-content">
-          <div className="welcome">
-            <div>
-              <h1>{seccion}</h1>
-              <p>Bienvenido al sistema de administración.</p>
-            </div>
-            <span className="status">
-              <span className="status-dot"></span>
-              Sistema conectado
-            </span>
-          </div>
-
-          {seccion === 'Inicio' && (
-            <>
-              <div className="stats-grid">
-                <div className="stat-card">
-                  <Users size={28} />
-                  <h3>Trabajadores</h3>
-                  <p>Administración de personal</p>
-                </div>
-
-                <div className="stat-card">
-                  <QrCode size={28} />
-                  <h3>Credenciales QR</h3>
-                  <p>Identificación digital</p>
-                </div>
-
-                <div className="stat-card">
-                  <Camera size={28} />
-                  <h3>Fotografías</h3>
-                  <p>Imágenes de trabajadores</p>
-                </div>
-
-                <div className="stat-card">
-                  <ClipboardList size={28} />
-                  <h3>Auditoría</h3>
-                  <p>Registro de actividades</p>
-                </div>
+        {seccion === 'trabajadores' && (
+          <>
+            <button className="volver" onClick={() => setSeccion('inicio')}>
+              <ArrowLeft size={18} /> Volver al inicio
+            </button>
+            <div className="encabezado-seccion">
+              <div>
+                <h1>Trabajadores</h1>
+                <p>Registro y administración del personal.</p>
               </div>
+              <button className="boton-principal"
+                onClick={nuevoTrabajador}>
+                <Plus size={19} /> Nuevo trabajador
+              </button>
+            </div>
 
-              <section className="welcome-panel">
-                <ShieldCheck size={38} />
-                <h2>Panel centralizado</h2>
-                <p>
-                  Desde aquí podrás administrar trabajadores,
-                  fotografías y credenciales QR de Rutas de Chile.
-                </p>
-              </section>
-            </>
-          )}
+            {error && <div className="mensaje-error">{error}</div>}
 
-          {seccion !== 'Inicio' && (
-            <section className="welcome-panel">
-              <h2>{seccion}</h2>
-              <p>
-                Esta sección está preparada para incorporar sus
-                funciones en la siguiente etapa de desarrollo.
-              </p>
-            </section>
-          )}
+            <div className="buscador">
+              <Search size={20} />
+              <input placeholder="Buscar por nombre, RUT, cargo o patente..."
+                value={busqueda}
+                onChange={e => setBusqueda(e.target.value)} />
+            </div>
 
-          <footer>
-            RUTAS DE CHILE · Plataforma de administración
-          </footer>
-        </main>
-      </div>
+            {editando !== null || formulario.nombre === '' && foto !== null ? null : null}
+
+            {editando !== null || foto !== null || formulario.nombre !== '' ? (
+              <form className="formulario-trabajador" onSubmit={guardarTrabajador}>
+                <div className="encabezado-formulario">
+                  <h2>{editando ? 'Editar trabajador' : 'Nuevo trabajador'}</h2>
+                  <button type="button" onClick={() => {
+                    setEditando(null); setFoto(null); nuevoTrabajador()
+                  }}><X /></button>
+                </div>
+
+                <label>Nombre completo *</label>
+                <input required value={formulario.nombre}
+                  onChange={e => setFormulario({...formulario, nombre:e.target.value})} />
+
+                <label>RUT *</label>
+                <input required value={formulario.rut}
+                  placeholder="12.345.678-9"
+                  onChange={e => setFormulario({...formulario, rut:e.target.value})} />
+
+                <label>Cargo *</label>
+                <input required value={formulario.cargo}
+                  onChange={e => setFormulario({...formulario, cargo:e.target.value})} />
+
+                <label>Patente del vehículo</label>
+                <input value={formulario.patente}
+                  onChange={e => setFormulario({...formulario, patente:e.target.value})} />
+
+                <label>Fotografía del trabajador</label>
+                <input type="file" accept="image/*"
+                  onChange={e => setFoto(e.target.files?.[0] || null)} />
+
+                <label className="opcion-activo">
+                  <input type="checkbox" checked={formulario.activo}
+                    onChange={e => setFormulario({...formulario, activo:e.target.checked})} />
+                  Trabajador activo
+                </label>
+
+                <button className="boton-principal" disabled={guardando}>
+                  {guardando ? <LoaderCircle className="girando" /> : <Save size={19} />}
+                  {guardando ? 'Guardando...' : 'Guardar trabajador'}
+                </button>
+              </form>
+            ) : (
+              <div className="aviso-formulario">
+                Selecciona «Nuevo trabajador» para registrar una persona.
+              </div>
+            )}
+
+            <h2 className="titulo-listado">
+              Personal registrado ({filtrados.length})
+            </h2>
+
+            {filtrados.length === 0 ? (
+              <div className="aviso-formulario">No hay trabajadores registrados.</div>
+            ) : (
+              <div className="lista-trabajadores">
+                {filtrados.map(t => (
+                  <article className="trabajador" key={t.id}>
+                    {t.fotografia
+                      ? <img src={t.fotografia} alt={t.nombre} />
+                      : <div className="foto-vacia"><Users size={28} /></div>}
+                    <div className="datos-trabajador">
+                      <strong>{t.nombre}</strong>
+                      <span>RUT: {t.rut}</span>
+                      <span>Cargo: {t.cargo}</span>
+                      <span>Patente: {t.patente || 'No registrada'}</span>
+                      <span className={t.activo ? 'estado-activo' : 'estado-inactivo'}>
+                        {t.activo ? 'ACTIVO' : 'INACTIVO'}
+                      </span>
+                    </div>
+                    <div className="acciones">
+                      <button onClick={() => editarTrabajador(t)} aria-label="Editar">
+                        <Pencil size={19} />
+                      </button>
+                      <button onClick={() => eliminarTrabajador(t)} aria-label="Eliminar">
+                        <Trash2 size={19} />
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {seccion !== 'inicio' && seccion !== 'trabajadores' && (
+          <div className="aviso-formulario">
+            <button className="volver" onClick={() => setSeccion('inicio')}>
+              <ArrowLeft size={18} /> Volver
+            </button>
+            <h2>{seccion === 'credenciales' ? 'Credenciales QR' :
+              seccion === 'fotografias' ? 'Fotografías' : 'Auditoría'}</h2>
+            <p>Este módulo será implementado en la siguiente etapa.</p>
+          </div>
+        )}
+      </main>
+
+      <footer>RUTAS DE CHILE · Plataforma de administración</footer>
     </div>
   )
 }

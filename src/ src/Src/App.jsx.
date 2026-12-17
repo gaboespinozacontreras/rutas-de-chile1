@@ -1,0 +1,224 @@
+
+import { useEffect, useState } from 'react'
+import { supabase } from './supabase'
+import {
+  ShieldCheck,
+  LogIn,
+  LogOut,
+  Users,
+  QrCode,
+  ClipboardList,
+  Camera,
+  LoaderCircle
+} from 'lucide-react'
+
+export default function App() {
+  const [session, setSession] = useState(null)
+  const [perfil, setPerfil] = useState(null)
+  const [correo, setCorreo] = useState('')
+  const [password, setPassword] = useState('')
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState('')
+
+  async function comprobarUsuario(usuario) {
+    if (!usuario) {
+      setPerfil(null)
+      return
+    }
+
+    const { data, error } = await supabase
+      .from('perfiles')
+      .select('nombre, rol')
+      .eq('id', usuario.id)
+      .single()
+
+    if (error || data?.rol !== 'admin') {
+      setPerfil(null)
+      setError('Este usuario no tiene permisos de administrador.')
+      await supabase.auth.signOut()
+      return
+    }
+
+    setPerfil(data)
+    setError('')
+  }
+
+  useEffect(() => {
+    let activo = true
+
+    async function iniciar() {
+      const { data } = await supabase.auth.getSession()
+
+      if (!activo) return
+
+      setSession(data.session)
+
+      if (data.session?.user) {
+        await comprobarUsuario(data.session.user)
+      }
+
+      if (activo) setCargando(false)
+    }
+
+    iniciar()
+
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, nuevaSesion) => {
+        setSession(nuevaSesion)
+      }
+    )
+
+    return () => {
+      activo = false
+      listener.subscription.unsubscribe()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (session?.user && !perfil) {
+      comprobarUsuario(session.user)
+    }
+  }, [session])
+
+  async function iniciarSesion(e) {
+    e.preventDefault()
+    setCargando(true)
+    setError('')
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: correo.trim(),
+      password
+    })
+
+    if (error) {
+      setError('No se pudo iniciar sesión. Revisa tu correo y contraseña.')
+      setCargando(false)
+      return
+    }
+
+    await comprobarUsuario(data.user)
+    setCargando(false)
+  }
+
+  async function cerrarSesion() {
+    await supabase.auth.signOut()
+    setSession(null)
+    setPerfil(null)
+    setPassword('')
+  }
+
+  if (cargando) {
+    return (
+      <div className="loading-screen">
+        <LoaderCircle className="spin" size={36} />
+        <p>Preparando Rutas de Chile...</p>
+      </div>
+    )
+  }
+
+  if (!session || !perfil) {
+    return (
+      <main className="login-page">
+        <section className="login-card">
+          <div className="brand-icon">
+            <ShieldCheck size={42} />
+          </div>
+
+          <h1>RUTAS DE CHILE</h1>
+          <p className="subtitle">Sistema de gestión y credenciales</p>
+
+          <form onSubmit={iniciarSesion}>
+            <label>Correo electrónico</label>
+            <input
+              type="email"
+              placeholder="administrador@correo.cl"
+              value={correo}
+              onChange={e => setCorreo(e.target.value)}
+              required
+            />
+
+            <label>Contraseña</label>
+            <input
+              type="password"
+              placeholder="Ingresa tu contraseña"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+            />
+
+            {error && <p className="error-message">{error}</p>}
+
+            <button className="login-button" type="submit">
+              <LogIn size={19} />
+              Iniciar sesión
+            </button>
+          </form>
+
+          <p className="security-note">
+            <ShieldCheck size={15} />
+            Acceso exclusivo para personal autorizado
+          </p>
+        </section>
+      </main>
+    )
+  }
+
+  return (
+    <main className="dashboard">
+      <header className="topbar">
+        <div className="brand">
+          <ShieldCheck size={32} />
+          <div>
+            <strong>RUTAS DE CHILE</strong>
+            <small>Panel de administración</small>
+          </div>
+        </div>
+
+        <button className="logout-button" onClick={cerrarSesion}>
+          <LogOut size={18} />
+          Salir
+        </button>
+      </header>
+
+      <section className="welcome">
+        <p>Panel de control</p>
+        <h1>¡Bienvenido!</h1>
+        <span>{perfil.nombre}</span>
+      </section>
+
+      <section className="dashboard-grid">
+        <article className="dashboard-card">
+          <Users size={30} />
+          <h3>Trabajadores</h3>
+          <p>Registro y administración de trabajadores.</p>
+          <span>Próximamente</span>
+        </article>
+
+        <article className="dashboard-card">
+          <QrCode size={30} />
+          <h3>Credenciales QR</h3>
+          <p>Generación y control de credenciales.</p>
+          <span>Próximamente</span>
+        </article>
+
+        <article className="dashboard-card">
+          <Camera size={30} />
+          <h3>Fotografías</h3>
+          <p>Gestión de fotografías del personal.</p>
+          <span>Próximamente</span>
+        </article>
+
+        <article className="dashboard-card">
+          <ClipboardList size={30} />
+          <h3>Auditoría</h3>
+          <p>Registro de actividades del sistema.</p>
+          <span>Próximamente</span>
+        </article>
+      </section>
+
+      <footer>
+        RUTAS DE CHILE · Sistema de gestión de credenciales
+      </footer>
+    </main>
+  )
+}

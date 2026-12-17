@@ -19,7 +19,7 @@ import {
   ArrowLeft,
   Home
 } from 'lucide-react'
-
+import { QRCodeSVG } from 'qrcode.react'
 export default function App() {
   const [session, setSession] = useState(null)
   const [perfil, setPerfil] = useState(null)

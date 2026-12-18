@@ -807,7 +807,12 @@ if (new URLSearchParams(window.location.search).has('token')) {
               : c
           )
         );
-
+await registrarAuditoria('CREDENCIAL_REVOCADA', {
+  credencial_id: credencial.id,
+  trabajador_id: trabajador.id,
+  nombre: trabajador.nombre,
+  rut: trabajador.rut
+});
         alert('Credencial revocada correctamente');
       } catch (error) {
         alert('Error al revocar: ' + error.message);

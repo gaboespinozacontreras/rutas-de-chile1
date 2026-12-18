@@ -767,6 +767,41 @@ if (new URLSearchParams(window.location.search).has('token')) {
                   <div style={{ margin: '15px 0', textAlign: 'center' }}>
                     <QRCodeSVG value={enlace} size={150} />
                     <p>Credencial generada</p>
+                    
+{!credencial.revocada ? (
+  <button
+    className="boton-principal"
+    onClick={async () => {
+      if (!window.confirm('¿Revocar esta credencial?')) return;
+
+      try {
+        const { error } = await supabase
+          .from('credenciales')
+          .update({ revocada: true })
+          .eq('id', credencial.id);
+
+        if (error) throw error;
+
+        setCredenciales(actuales =>
+          actuales.map(c =>
+            c.id === credencial.id
+              ? { ...c, revocada: true }
+              : c
+          )
+        );
+
+        alert('Credencial revocada correctamente');
+      } catch (error) {
+        alert('Error al revocar: ' + error.message);
+      }
+    }}
+  >
+    Revocar credencial
+  </button>
+) : (
+  <p> CREDENCIAL REVOCADA </p>
+)}
+
                   </div>
                 )}
 

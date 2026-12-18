@@ -327,7 +327,16 @@ async function registrarAuditoria(accion, detalle = {}) {
       }
 
       if (resultado.error) throw resultado.error
-
+await registrarAuditoria(
+  editando ? 'TRABAJADOR_ACTUALIZADO' : 'TRABAJADOR_REGISTRADO',
+  {
+    trabajador_id: editando || null,
+    nombre: registro.nombre,
+    rut: registro.rut,
+    cargo: registro.cargo,
+    patente: registro.patente
+  }
+)
       await cargarTrabajadores()
       cerrarFormulario()
 

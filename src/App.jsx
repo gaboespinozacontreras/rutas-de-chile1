@@ -146,12 +146,37 @@ export default function App() {
 
     setTrabajadores(data || [])
   }
+// Cargar credenciales guardadas
+async function cargarCredenciales() {
+  const { data, error } = await supabase
+    .from('credenciales')
+    .select(`
+      *,
+      trabajadores (
+        nombre,
+        rut,
+        cargo,
+        patente
+      )
+    `)
+    .order('creada_en', { ascending: false })
 
+  if (error) {
+    setError('Error al cargar credenciales: ' + error.message)
+    return
+  }
+
+  setCredenciales(data || [])
+}
   useEffect(() => {
-    if (perfil && seccion === 'trabajadores') {
-      cargarTrabajadores()
-    }
-  }, [perfil, seccion])
+  if (perfil && seccion === 'trabajadores') {
+    cargarTrabajadores()
+  }
+
+  if (perfil && seccion === 'credenciales') {
+    cargarCredenciales()
+  }
+}, [perfil, seccion])
 
   // Abrir formulario nuevo
   function nuevoTrabajador() {

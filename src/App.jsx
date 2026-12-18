@@ -122,7 +122,29 @@ const [consultandoVerificacion, setConsultandoVerificacion] = useState(false)
       setCargando(false)
     }
   }
+// Verificar credencial mediante QR
+async function verificarCredencial(token) {
+  setConsultandoVerificacion(true)
+  setResultadoVerificacion(null)
 
+  try {
+    const { data, error } = await supabase.rpc(
+      'verificar_credencial',
+      { p_token: token }
+    )
+
+    if (error) throw error
+
+    setResultadoVerificacion(data)
+  } catch (error) {
+    setResultadoVerificacion({
+      estado: 'ERROR',
+      mensaje: error.message
+    })
+  } finally {
+    setConsultandoVerificacion(false)
+  }
+}
   // Cerrar sesión
   async function cerrarSesion() {
     await supabase.auth.signOut()

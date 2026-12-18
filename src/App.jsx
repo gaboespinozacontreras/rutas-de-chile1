@@ -372,7 +372,16 @@ await registrarAuditoria(
       setError('No se pudo eliminar: ' + error.message)
       return
     }
-
+await registrarAuditoria(
+  'TRABAJADOR_ELIMINADO',
+  {
+    trabajador_id: trabajador.id,
+    nombre: trabajador.nombre,
+    rut: trabajador.rut,
+    cargo: trabajador.cargo,
+    patente: trabajador.patente
+  }
+)
     await cargarTrabajadores()
     alert('Trabajador eliminado correctamente.')
   }

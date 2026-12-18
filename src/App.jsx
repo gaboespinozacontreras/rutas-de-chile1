@@ -694,7 +694,7 @@ async function cargarCredenciales() {
               .find((c) => c.trabajador_id === trabajador.id);
 
             const enlace = credencial
-              ? `${window.location.origin}/verificar?token=${credencial.token}`
+              ? `https://rutas-de-chile1-992a.vercel.app
               : '';
 
             return (

@@ -799,7 +799,12 @@ if (new URLSearchParams(window.location.search).has('token')) {
           .eq('id', credencial.id);
 
         if (error) throw error;
-
+await registrarAuditoria('CREDENCIAL_CREADA', {
+  credencial_id: data.id,
+  trabajador_id: trabajador.id,
+  nombre: trabajador.nombre,
+  rut: trabajador.rut
+});
         setCredenciales(actuales =>
           actuales.map(c =>
             c.id === credencial.id

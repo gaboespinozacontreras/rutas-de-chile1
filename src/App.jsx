@@ -144,7 +144,15 @@ async function verificarCredencial(token) {
   } finally {
     setConsultandoVerificacion(false)
   }
-}
+}  // Leer automáticamente el token del QR
+  useEffect(() => {
+    const parametros = new URLSearchParams(window.location.search)
+    const token = parametros.get('token')
+
+    if (token) {
+      verificarCredencial(token)
+    }
+  }, [])
   // Cerrar sesión
   async function cerrarSesion() {
     await supabase.auth.signOut()

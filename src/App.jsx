@@ -365,7 +365,54 @@ async function cargarCredenciales() {
       </div>
     )
   }
+// Verificación pública de credencial QR
+if (new URLSearchParams(window.location.search).has('token')) {
+  const verificacion = Array.isArray(resultadoVerificacion)
+    ? resultadoVerificacion[0]
+    : resultadoVerificacion
 
+  return (
+    <div className="login-fondo">
+      <div className="login-caja">
+        <ShieldCheck size={55} color="#2160a8" />
+        <h1>RUTAS DE CHILE</h1>
+        <h2>Verificación de credencial</h2>
+
+        {consultandoVerificacion ? (
+          <p>Verificando credencial...</p>
+        ) : verificacion ? (
+          <>
+            <h2>
+              {verificacion.estado === 'valida'
+                ? 'CREDENCIAL VÁLIDA'
+                : 'CREDENCIAL NO VÁLIDA'}
+            </h2>
+
+            <p>Estado: {verificacion.estado}</p>
+
+            {verificacion.nombre && (
+              <p>Trabajador: {verificacion.nombre}</p>
+            )}
+
+            {verificacion.cargo && (
+              <p>Cargo: {verificacion.cargo}</p>
+            )}
+
+            {verificacion.patente && (
+              <p>Patente: {verificacion.patente}</p>
+            )}
+
+            {verificacion.vigencia && (
+              <p>Vigencia: {verificacion.vigencia}</p>
+            )}
+          </>
+        ) : (
+          <p>Consultando credencial...</p>
+        )}
+      </div>
+    </div>
+  )
+}
   // Pantalla de acceso
   if (!session || !perfil) {
     return (

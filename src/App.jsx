@@ -633,7 +633,7 @@ export default function App() {
                 <ArrowLeft size={18} /> Volver
               </button>
 
-              <h2>
+            
                 
 {seccion === 'credenciales' ? (
   <div className="aviso-formulario">

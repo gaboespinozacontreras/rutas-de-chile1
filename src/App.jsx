@@ -223,7 +223,25 @@ async function cargarCredenciales() {
     setError('')
     setMostrarFormulario(true)
   }
+// Registrar acciones en auditoría
+async function registrarAuditoria(accion, detalle = {}) {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
 
+    const { error } = await supabase
+      .from('auditoria')
+      .insert({
+        usuario_id: user?.id || null,
+        accion,
+        detalle
+      });
+
+    if (error) throw error;
+
+  } catch (error) {
+    console.error('Error en auditoría:', error);
+  }
+}
   // Abrir formulario edición
   function editarTrabajador(trabajador) {
     setFormulario({

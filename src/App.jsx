@@ -136,6 +136,13 @@ async function verificarCredencial(token) {
     if (error) throw error
 
     setResultadoVerificacion(data)
+    await registrarAuditoria(
+  'CREDENCIAL_VERIFICADA',
+  {
+    estado: data.estado,
+    mensaje: data.mensaje
+  }
+)
   } catch (error) {
     setResultadoVerificacion({
       estado: 'ERROR',

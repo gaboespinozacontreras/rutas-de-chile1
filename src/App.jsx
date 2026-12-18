@@ -36,7 +36,8 @@ export default function App() {
   const [editando, setEditando] = useState(null)
   const [foto, setFoto] = useState(null)
   const [guardando, setGuardando] = useState(false)
-
+const [resultadoVerificacion, setResultadoVerificacion] = useState(null)
+const [consultandoVerificacion, setConsultandoVerificacion] = useState(false)
   const [formulario, setFormulario] = useState({
     nombre: '',
     rut: '',

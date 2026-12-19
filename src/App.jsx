@@ -185,6 +185,20 @@ async function verificarCredencial(token) {
 
     setTrabajadores(data || [])
   }
+    // Cargar auditoría
+  async function cargarAuditoria() {
+    const { data, error } = await supabase
+      .from('auditoria')
+      .select('*')
+      .order('creado_en', { ascending: false })
+
+    if (error) {
+      setError('Error al cargar auditoría: ' + error.message)
+      return
+    }
+
+    setAuditoria(data || [])
+  }
 // Cargar credenciales guardadas
 async function cargarCredenciales() {
   const { data, error } = await supabase

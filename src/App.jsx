@@ -922,7 +922,80 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
         </h2>
 
         <p>
-          Este módulo será implementado en la siguiente etapa.
+          
+<div style={{ marginTop: '20px' }}>
+  <div style={{
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '12px',
+    marginBottom: '16px'
+  }}>
+    <h3>Registro de actividad</h3>
+    <span style={{
+      background: '#1e293b',
+      padding: '8px 12px',
+      borderRadius: '8px'
+    }}>
+      {auditoria.length} registros
+    </span>
+  </div>
+
+  {auditoria.length === 0 ? (
+    <p>No hay movimientos registrados todavía.</p>
+  ) : (
+    <div style={{
+      display: 'grid',
+      gap: '12px'
+    }}>
+      {auditoria.map((registro) => (
+        <div
+          key={registro.id}
+          style={{
+            background: '#17212b',
+            border: '1px solid #334155',
+            borderRadius: '10px',
+            padding: '14px'
+          }}
+        >
+          <strong style={{
+            color: '#f8fafc',
+            display: 'block',
+            marginBottom: '8px'
+          }}>
+            {registro.accion}
+          </strong>
+
+          <p style={{ margin: '5px 0', color: '#cbd5e1' }}>
+            <strong>Fecha:</strong>{' '}
+            {registro.creado_en
+              ? new Date(registro.creado_en).toLocaleString('es-CL')
+              : 'Sin fecha'}
+          </p>
+
+          <p style={{
+            margin: '5px 0',
+            color: '#cbd5e1',
+            overflowWrap: 'anywhere'
+          }}>
+            <strong>Usuario ID:</strong>{' '}
+            {registro.usuario_id || 'No identificado'}
+          </p>
+
+          <p style={{
+            margin: '8px 0 0',
+            color: '#94a3b8',
+            overflowWrap: 'anywhere'
+          }}>
+            <strong>Detalle:</strong>{' '}
+            {JSON.stringify(registro.detalle ?? {})}
+          </p>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+
         </p>
       </>
     )}

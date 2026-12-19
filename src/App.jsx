@@ -996,7 +996,7 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
   )}
 </div>
 
-      
+   </p>   
       </>
     )}
 

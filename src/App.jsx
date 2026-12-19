@@ -229,6 +229,9 @@ async function cargarCredenciales() {
   if (perfil && seccion === 'credenciales') {
     cargarCredenciales()
   }
+          if (perfil && seccion === 'auditoria') {
+        cargarAuditoria()
+          }
 }, [perfil, seccion])
 
   // Abrir formulario nuevo

@@ -921,7 +921,7 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
             : 'Auditoría'}
         </h2>
 
-        <p>
+      
           
 <div style={{ marginTop: '20px' }}>
   <div style={{

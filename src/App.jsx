@@ -32,6 +32,7 @@ export default function App() {
   const [trabajadores, setTrabajadores] = useState([])
   const [credenciales, setCredenciales] = useState([])
   const [auditoria, setAuditoria] = useState([])
+  const [filtroAuditoria, setFiltroAuditoria] = useState('')
   const [busqueda, setBusqueda] = useState('')
   const [mostrarFormulario, setMostrarFormulario] = useState(false)
   const [editando, setEditando] = useState(null)

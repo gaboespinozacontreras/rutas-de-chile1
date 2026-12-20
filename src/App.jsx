@@ -959,24 +959,7 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
     }}
   />
 </div>
-  <div style={{ marginBottom: '16px' }}>
-  <input
-    type="text"
-    placeholder="Buscar por acción, usuario o detalle..."
-    value={filtroAuditoria}
-    onChange={(e) => setFiltroAuditoria(e.target.value)}
-    style={{
-      width: '100%',
-      padding: '12px',
-      borderRadius: '8px',
-      border: '1px solid #334155',
-      background: '#17212b',
-      color: '#f8fafc',
-      fontSize: '14px',
-      boxSizing: 'border-box'
-    }}
-  />
-</div>
+  
   {auditoria.length === 0 ? (
     <p>No hay movimientos registrados todavía.</p>
   ) : (

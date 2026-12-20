@@ -893,7 +893,12 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
                         ...actuales,
                         data
                       ]);
-
+await registrarAuditoria('CREDENCIAL_CREADA', {
+  credencial_id: data.id,
+  trabajador_id: trabajador.id,
+  nombre: trabajador.nombre,
+  rut: trabajador.rut
+});
                       alert('¡Credencial QR creada correctamente!');
                     } catch (error) {
                       alert('Error al crear la credencial: ' + error.message);

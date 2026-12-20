@@ -984,7 +984,17 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
       display: 'grid',
       gap: '12px'
     }}>
-      {auditoria.map((registro) => (
+    {auditoria
+  .filter((registro) => {
+    const termino = filtroAuditoria.toLowerCase().trim()
+
+    return (
+      (registro.accion || '').toLowerCase().includes(termino) ||
+      (registro.usuario_id || '').toLowerCase().includes(termino) ||
+      (JSON.stringify(registro.detalle ?? {}) || '').toLowerCase().includes(termino)
+    )
+  })
+  .map((registro) => (
         <div
           key={registro.id}
           style={{

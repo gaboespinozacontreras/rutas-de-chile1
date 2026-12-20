@@ -1011,14 +1011,29 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
             {registro.usuario_id || 'No identificado'}
           </p>
 
-          <p style={{
-            margin: '8px 0 0',
-            color: '#94a3b8',
-            overflowWrap: 'anywhere'
-          }}>
-            <strong>Detalle:</strong>{' '}
-            {JSON.stringify(registro.detalle ?? {})}
-          </p>
+          
+<div style={{
+  marginTop: '10px',
+  color: '#cbd5e1',
+  fontSize: '14px'
+}}>
+  <strong style={{ color: '#94a3b8' }}>Detalle:</strong>
+  {registro.detalle && typeof registro.detalle === 'object' ? (
+    Object.entries(registro.detalle).map(([clave, valor]) => (
+      <p key={clave} style={{ margin: '6px 0', overflowWrap: 'anywhere' }}>
+        <strong style={{ color: '#f8fafc' }}>
+          {clave.replace(/_/g, ' ')}:
+        </strong>{' '}
+        {typeof valor === 'object' && valor !== null
+          ? JSON.stringify(valor)
+          : String(valor ?? '—')}
+      </p>
+    ))
+  ) : (
+    <p>{String(registro.detalle ?? '—')}</p>
+  )}
+</div>
+
         </div>
       ))}
     </div>

@@ -723,3 +723,70 @@ footer {
   border-radius: 12px;
   font-weight: 800;
 }
+
+/* =================================
+   PANEL PROFESIONAL RUTAS DE CHILE
+================================= */
+
+.titulo-accesos {
+  color: #123b63;
+  font-size: 23px;
+  font-weight: 800;
+  margin: 25px 0 18px;
+}
+
+.accesos-rapidos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.accesos-rapidos > button {
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 18px;
+  padding: 25px 18px;
+  min-height: 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+  color: #174d7a;
+  box-shadow: 0 5px 18px rgba(20, 50, 80, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accesos-rapidos > button:active {
+  transform: scale(0.97);
+}
+
+.accesos-rapidos > button h2 {
+  font-size: 19px;
+  font-weight: 750;
+  color: #173b5c;
+  margin: 0;
+}
+
+.accesos-rapidos > button p {
+  font-size: 14px;
+  color: #778596;
+  margin: 0;
+}
+
+.accesos-rapidos > button svg {
+  color: #17649d;
+}
+
+@media (max-width: 480px) {
+  .accesos-rapidos {
+    gap: 12px;
+  }
+
+  .accesos-rapidos > button {
+    padding: 19px 13px;
+    min-height: 145px;
+  }
+}

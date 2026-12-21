@@ -444,7 +444,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
           <p>Verificando credencial...</p>
         ) : verificacion ? (
           <>
-            <h2>
+            <h2 className={`estado-${verificacion.estado}`}>
               {verificacion.estado === 'valida'
                 ? 'CREDENCIAL VÁLIDA'
                 : 'CREDENCIAL NO VÁLIDA'}

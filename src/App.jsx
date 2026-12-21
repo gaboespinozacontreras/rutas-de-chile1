@@ -456,6 +456,22 @@ if (new URLSearchParams(window.location.search).has('token')) {
               <p>Trabajador: {verificacion.nombre}</p>
             )}
 
+{verificacion.fotografia && (
+  <img
+    src={verificacion.fotografia}
+    alt="Fotografía del trabajador"
+    style={{
+      width: '130px',
+      height: '150px',
+      objectFit: 'cover',
+      borderRadius: '12px',
+      border: '3px solid #2160a8',
+      margin: '15px auto',
+      display: 'block'
+    }}
+  />
+)}
+
             {verificacion.cargo && (
               <p>Cargo: {verificacion.cargo}</p>
             )}

@@ -434,8 +434,8 @@ if (new URLSearchParams(window.location.search).has('token')) {
     : resultadoVerificacion
 
   return (
-    <div className="login-fondo">
-      <div className="login-caja">
+    <div className="verificacion-fondo">
+      <div className="verificacion-caja">
         <ShieldCheck size={55} color="#2160a8" />
         <h1>RUTAS DE CHILE</h1>
         <h2>Verificación de credencial</h2>

@@ -554,27 +554,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
         </button>
       </header>
 
-      <nav className="menu-principal">
-        <button onClick={() => setSeccion('inicio')}>
-          <Home size={19} /> Inicio
-        </button>
-
-        <button onClick={() => setSeccion('trabajadores')}>
-          <Users size={19} /> Trabajadores
-        </button>
-
-        <button onClick={() => setSeccion('credenciales')}>
-          <QrCode size={19} /> Credenciales QR
-        </button>
-
-        <button onClick={() => setSeccion('fotografias')}>
-          <Camera size={19} /> Fotografías
-        </button>
-
-        <button onClick={() => setSeccion('auditoria')}>
-          <ClipboardList size={19} /> Auditoría
-        </button>
-      </nav>
+    
 
       <main className="contenido">
 

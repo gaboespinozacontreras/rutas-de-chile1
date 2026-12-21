@@ -700,3 +700,26 @@ footer {
     height: 165px;
   }
 }
+.estado-valida {
+  color: #15803d !important;
+  background: #dcfce7;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.estado-revocada {
+  color: #b91c1c !important;
+  background: #fee2e2;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.estado-vencida {
+  color: #c2410c !important;
+  background: #ffedd5;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+}

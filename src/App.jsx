@@ -473,7 +473,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
 )}
 
             {verificacion.cargo && (
-              <p>Cargo: {verificacion.cargo}</p>
+              <p>Cargo: {verificacion.cargo?.toUpperCase()}</p>
             )}
 
             {verificacion.patente && (

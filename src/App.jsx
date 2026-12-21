@@ -450,7 +450,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
                 : 'CREDENCIAL NO VÁLIDA'}
             </h2>
 
-            <p>Estado: {verificacion.estado}</p>
+          
 
             {verificacion.nombre && (
               <p>Trabajador: {verificacion.nombre}</p>

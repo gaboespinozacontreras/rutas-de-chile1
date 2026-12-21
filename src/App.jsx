@@ -477,7 +477,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
             )}
 
             {verificacion.patente && (
-              <p>Patente: {verificacion.patente}</p>
+              <p>Patente: {verificacion.patente?.toUpperCase()}</p>
             )}
 
             {verificacion.vigencia && (

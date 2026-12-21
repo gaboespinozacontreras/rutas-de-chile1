@@ -587,7 +587,8 @@ if (new URLSearchParams(window.location.search).has('token')) {
               ● Sistema conectado
             </div>
 
-            <div className="tarjetas">
+            <h2 className="titulo-accesos">Accesos rápidos</h2>
+<div className="tarjetas accesos-rapidos">
               <button onClick={() => setSeccion('trabajadores')}>
                 <Users size={32} />
                 <h2>Trabajadores</h2>

@@ -131,7 +131,7 @@ async function verificarCredencial(token) {
 
   try {
     const { data, error } = await supabase.rpc(
-      'verificar_credencial',
+      'verificar_credencial_con_foto',
       { p_token: token }
     )
 

@@ -223,8 +223,11 @@ async function cargarCredenciales() {
   setCredenciales(data || [])
 }
   useEffect(() => {
-  if (perfil && seccion === 'trabajadores') {
-    cargarTrabajadores()
+  if (
+  perfil &&
+  (seccion === 'trabajadores' || seccion === 'fotografias')
+) {
+  cargarTrabajadores()
   }
 
   if (perfil && seccion === 'credenciales') {

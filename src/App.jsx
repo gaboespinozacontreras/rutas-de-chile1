@@ -945,15 +945,17 @@ await registrarAuditoria('CREDENCIAL_CREADA', {
             textAlign: 'center'
           }}>
             <img
-              src={t.fotografia}
-              alt={t.nombre}
-              style={{
-                width: '100%',
-                height: '170px',
-                objectFit: 'cover',
-                borderRadius: '8px'
-              }}
-            />
+  src={t.fotografia}
+  alt={t.nombre}
+  style={{
+    width: '100%',
+    height: '220px',
+    objectFit: 'contain',
+    objectPosition: 'center',
+    background: '#ffffff',
+    borderRadius: '8px'
+  }}
+/>
             <strong>{t.nombre}</strong>
             <p>{t.cargo}</p>
             <p>RUT: {t.rut}</p>

@@ -938,12 +938,18 @@ await registrarAuditoria('CREDENCIAL_CREADA', {
       }}>
         {trabajadores.filter(t => t.fotografia).map(t => (
           <div key={t.id} style={{
-            background: '#17212b',
-            border: '1px solid #334155',
-            borderRadius: '12px',
-            padding: '12px',
-            textAlign: 'center'
-          }}>
+  background: '#17212b',
+  border: '1px solid #334155',
+  borderRadius: '14px',
+  padding: '16px',
+  textAlign: 'center',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'flex-start',
+  gap: '8px',
+  boxShadow: '0 4px 12px rgba(0,0,0,0.12)'
+}}>
             <img
   src={t.fotografia}
   alt={t.nombre}

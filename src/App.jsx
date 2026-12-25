@@ -923,7 +923,47 @@ await registrarAuditoria('CREDENCIAL_CREADA', {
 
       
           
-<div style={{ marginTop: '20px' }}>
+{seccion === 'fotografias' ? (
+  <div style={{ marginTop: '20px' }}>
+    <h3>Galería de fotografías</h3>
+    <p>Fotografías de los trabajadores registrados.</p>
+
+    {trabajadores.filter(t => t.fotografia).length === 0 ? (
+      <p>No hay fotografías registradas todavía.</p>
+    ) : (
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+        gap: '16px'
+      }}>
+        {trabajadores.filter(t => t.fotografia).map(t => (
+          <div key={t.id} style={{
+            background: '#17212b',
+            border: '1px solid #334155',
+            borderRadius: '12px',
+            padding: '12px',
+            textAlign: 'center'
+          }}>
+            <img
+              src={t.fotografia}
+              alt={t.nombre}
+              style={{
+                width: '100%',
+                height: '170px',
+                objectFit: 'cover',
+                borderRadius: '8px'
+              }}
+            />
+            <strong>{t.nombre}</strong>
+            <p>{t.cargo}</p>
+            <p>RUT: {t.rut}</p>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+) : (
+  <div style={{ marginTop: '20px' }}>
   <div style={{
     display: 'flex',
     justifyContent: 'space-between',

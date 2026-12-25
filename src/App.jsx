@@ -1086,7 +1086,7 @@ await registrarAuditoria('CREDENCIAL_CREADA', {
     </div>
   )}
 </div>
- 
+ )}
       </>
     )}
 

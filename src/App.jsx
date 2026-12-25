@@ -962,9 +962,32 @@ await registrarAuditoria('CREDENCIAL_CREADA', {
     borderRadius: '8px'
   }}
 />
-            <strong>{t.nombre}</strong>
-            <p>{t.cargo}</p>
-            <p>RUT: {t.rut}</p>
+            <strong style={{
+  color: '#ffffff',
+  fontSize: '16px',
+  fontWeight: '700',
+  lineHeight: '1.4',
+  overflowWrap: 'anywhere'
+}}>
+  {t.nombre}
+</strong>
+
+<p style={{
+  color: '#cbd5e1',
+  fontSize: '14px',
+  margin: '2px 0',
+  fontWeight: '500'
+}}>
+  {t.cargo}
+</p>
+
+<p style={{
+  color: '#94a3b8',
+  fontSize: '13px',
+  margin: '2px 0'
+}}>
+  RUT: {t.rut}
+</p>
           </div>
         ))}
       </div>

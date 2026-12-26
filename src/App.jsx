@@ -897,9 +897,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
         <div className="lista-trabajadores">
           {trabajadores.map((trabajador) => {
             const credencial = credenciales.find(
-  (c) =>
-    c.trabajador_id === trabajador.id &&
-    c.revocada === false
+  (c) => c.trabajador_id === trabajador.id
 )
 
             const enlace = credencial

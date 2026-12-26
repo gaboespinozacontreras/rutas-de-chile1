@@ -963,43 +963,49 @@ await registrarAuditoria('CREDENCIAL_REVOCADA', {
                   </div>
                 )}
 
-                <button
-                  className="boton-principal"
-                  onClick={async () => {
-                    try {
-                      const token = crypto.randomUUID();
+                
+{!credencial && (
+  <button
+    className="boton-principal"
+    onClick={async () => {
+      try {
+        const token = crypto.randomUUID();
 
-                      const { data, error } = await supabase
-                        .from('credenciales')
-                        .insert({
-                          trabajador_id: trabajador.id,
-                          token,
-                          revocada: false
-                        })
-                        .select()
-                        .single();
+        const { data, error } = await supabase
+          .from('credenciales')
+          .insert({
+            trabajador_id: trabajador.id,
+            token,
+            revocada: false
+          })
+          .select()
+          .single();
 
-                      if (error) throw error;
+        if (error) throw error;
 
-                      setCredenciales((actuales) => [
-                        ...actuales,
-                        data
-                      ]);
-await registrarAuditoria('CREDENCIAL_CREADA', {
-  credencial_id: data.id,
-  trabajador_id: trabajador.id,
-  nombre: trabajador.nombre,
-  rut: trabajador.rut
-});
-                      alert('¡Credencial QR creada correctamente!');
-                    } catch (error) {
-                      alert('Error al crear la credencial: ' + error.message);
-                    }
-                  }}
-                >
-                  <QrCode size={18} />
-                  Generar QR
-                </button>
+        setCredenciales((actuales) => [
+          ...actuales,
+          data
+        ]);
+
+        await registrarAuditoria('CREDENCIAL_CREADA', {
+          credencial_id: data.id,
+          trabajador_id: trabajador.id,
+          nombre: trabajador.nombre,
+          rut: trabajador.rut
+        });
+
+        alert('¡Credencial QR creada correctamente!');
+      } catch (error) {
+        alert('Error al crear la credencial: ' + error.message);
+      }
+    }}
+  >
+    <QrCode size={18} />
+    Generar QR
+  </button>
+)}
+
               </div>
             );
           })}

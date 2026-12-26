@@ -1031,6 +1031,33 @@ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
 }}>
   RUT: {t.rut}
 </p>
+            <div style={{
+  display: 'flex',
+  gap: '8px',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  marginTop: '10px'
+}}>
+  <button
+    type="button"
+    className="boton-principal"
+    onClick={() => {
+      setSeccion('trabajadores')
+      editarTrabajador(t)
+    }}
+  >
+    <Pencil size={16} />
+    Editar foto
+  </button>
+
+  <button
+    type="button"
+    onClick={() => eliminarFotografia(t)}
+  >
+    <Trash2 size={16} />
+    Eliminar foto
+  </button>
+</div>
           </div>
         ))}
       </div>

@@ -990,9 +990,9 @@ if (new URLSearchParams(window.location.search).has('token')) {
             margin-top: 2mm;
           }
           .qr svg {
-            width: 23mm;
-            height: 23mm;
-          }
+  width: 19mm;
+  height: 19mm;
+}
           .pie {
             font-size: 7px;
             margin-top: 1mm;

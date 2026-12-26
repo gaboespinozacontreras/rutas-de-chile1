@@ -920,7 +920,11 @@ if (new URLSearchParams(window.location.search).has('token')) {
 
                 {credencial && (
                   <div style={{ margin: '15px 0', textAlign: 'center' }}>
-                    <QRCodeSVG value={enlace} size={150} />
+                    <QRCodeSVG
+  id={`qr-pvc-${trabajador.id}`}
+  value={enlace}
+  size={150}
+/>
                     <p>Credencial generada</p>
                     
 {!credencial.revocada ? (

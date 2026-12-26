@@ -981,14 +981,15 @@ if (new URLSearchParams(window.location.search).has('token')) {
     print-color-adjust: exact;
   }
 
-  .empresa {
-    width: 100%;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    text-align: center;
-    margin-bottom: 2mm;
-  }
+  .logo {
+  width: 34mm;
+  height: 25mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2mm;
+  background: #000000;
+  border-radius: 3px;
+}
 
   .foto {
     width: 22mm;

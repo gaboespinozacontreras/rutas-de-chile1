@@ -790,3 +790,37 @@ footer {
     min-height: 145px;
   }
 }
+/* ESTADÍSTICAS DEL PANEL */
+.tarjeta-estadistica {
+  background: #17212b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.tarjeta-estadistica svg {
+  color: #60a5fa;
+}
+
+.tarjeta-estadistica h3 {
+  margin: 5px 0;
+  font-size: 15px;
+}
+
+.tarjeta-estadistica strong {
+  font-size: 30px;
+  color: #60a5fa;
+}
+
+.tarjeta-estadistica p {
+  margin: 0;
+  font-size: 12px;
+  color: #cbd5e1;
+}

@@ -226,6 +226,7 @@ async function cargarCredenciales() {
   if (
     perfil &&
     (
+      seccion === 'inicio' ||
       seccion === 'trabajadores' ||
       seccion === 'fotografias' ||
       seccion === 'credenciales'
@@ -234,7 +235,13 @@ async function cargarCredenciales() {
     cargarTrabajadores()
   }
 
-  if (perfil && seccion === 'credenciales') {
+  if (
+    perfil &&
+    (
+      seccion === 'inicio' ||
+      seccion === 'credenciales'
+    )
+  ) {
     cargarCredenciales()
   }
 

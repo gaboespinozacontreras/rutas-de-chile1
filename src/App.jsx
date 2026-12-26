@@ -954,7 +954,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
           .tarjeta {
   width: 53.98mm;
   height: 85.60mm;
-  padding: 4mm;
+  padding: 2mm;
   background: #102b50 !important;
   color: white !important;
   text-align: center;
@@ -963,39 +963,39 @@ if (new URLSearchParams(window.location.search).has('token')) {
   print-color-adjust: exact;
 }
           .empresa {
-            font-size: 15px;
+            font-size: 11px;
             font-weight: bold;
-            margin-bottom: 3mm;
+            margin-bottom: 1.5mm;
           }
           .foto {
-            width: 25mm;
-            height: 27mm;
+            width: 22mm;
+            height: 23mm;
             object-fit: cover;
             border: 2px solid white;
             border-radius: 4px;
           }
           .nombre {
-            font-size: 12px;
+            font-size: 10px;
             font-weight: bold;
-            margin-top: 3mm;
+            margin-top: 1.5mm;
           }
           .dato {
-            font-size: 9px;
-            margin: 2mm 0;
+            font-size: 7px;
+            margin: 1.5mm 0;
           }
           .qr {
             background: white;
             display: inline-block;
-            padding: 1mm;
+            padding: 0.5mm;
             margin-top: 1mm;
           }
           .qr svg {
-  width: 19mm;
-  height: 19mm;
+  width: 18mm;
+  height: 18mm;
 }
           .pie {
-            font-size: 7px;
-            margin-top: 1mm;
+            font-size: 6px;
+            margin-top: 0.5mm;
           }
         </style>
       </head>

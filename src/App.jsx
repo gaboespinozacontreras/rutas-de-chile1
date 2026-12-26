@@ -624,7 +624,42 @@ if (new URLSearchParams(window.location.search).has('token')) {
             <div className="estado-conectado">
               ● Sistema conectado
             </div>
+<h2>Resumen general</h2>
 
+<div style={{
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  gap: '14px',
+  margin: '18px 0 25px'
+}}>
+  <div className="tarjeta-estadistica">
+    <Users size={28} />
+    <h3>Trabajadores</h3>
+    <strong>{trabajadores.length}</strong>
+    <p>Registrados</p>
+  </div>
+
+  <div className="tarjeta-estadistica">
+    <QrCode size={28} />
+    <h3>Credenciales</h3>
+    <strong>{credenciales.length}</strong>
+    <p>Generadas</p>
+  </div>
+
+  <div className="tarjeta-estadistica">
+    <ShieldCheck size={28} />
+    <h3>Activas</h3>
+    <strong>{credenciales.filter(c => !c.revocada).length}</strong>
+    <p>Credenciales vigentes en el sistema</p>
+  </div>
+
+  <div className="tarjeta-estadistica">
+    <X size={28} />
+    <h3>Revocadas</h3>
+    <strong>{credenciales.filter(c => c.revocada).length}</strong>
+    <p>Credenciales revocadas</p>
+  </div>
+</div>
             <h2 className="titulo-accesos">Accesos rápidos</h2>
 <div className="tarjetas accesos-rapidos">
               <button onClick={() => setSeccion('trabajadores')}>

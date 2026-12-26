@@ -224,18 +224,23 @@ async function cargarCredenciales() {
 }
   useEffect(() => {
   if (
-  perfil &&
-  (seccion === 'trabajadores' || seccion === 'fotografias')
-) {
-  cargarTrabajadores()
+    perfil &&
+    (
+      seccion === 'trabajadores' ||
+      seccion === 'fotografias' ||
+      seccion === 'credenciales'
+    )
+  ) {
+    cargarTrabajadores()
   }
 
   if (perfil && seccion === 'credenciales') {
     cargarCredenciales()
   }
-          if (perfil && seccion === 'auditoria') {
-        cargarAuditoria()
-          }
+
+  if (perfil && seccion === 'auditoria') {
+    cargarAuditoria()
+  }
 }, [perfil, seccion])
 
   // Abrir formulario nuevo

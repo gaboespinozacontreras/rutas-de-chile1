@@ -624,6 +624,32 @@ if (new URLSearchParams(window.location.search).has('token')) {
             <div className="estado-conectado">
               ● Sistema conectado
             </div>
+            <h2 className="titulo-accesos">Accesos rápidos</h2>
+<div className="tarjetas accesos-rapidos">
+              <button onClick={() => setSeccion('trabajadores')}>
+                <Users size={32} />
+                <h2>Trabajadores</h2>
+                <p>Administración de personal</p>
+              </button>
+
+              <button onClick={() => setSeccion('credenciales')}>
+                <QrCode size={32} />
+                <h2>Credenciales QR</h2>
+                <p>Identificación digital</p>
+              </button>
+
+              <button onClick={() => setSeccion('fotografias')}>
+                <Camera size={32} />
+                <h2>Fotografías</h2>
+                <p>Imágenes de trabajadores</p>
+              </button>
+
+              <button onClick={() => setSeccion('auditoria')}>
+                <ClipboardList size={32} />
+                <h2>Auditoría</h2>
+                <p>Registro de actividades</p>
+              </button>
+            </div>
 <h2>Resumen general</h2>
 
 <div style={{
@@ -660,32 +686,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
     <p>Credenciales revocadas</p>
   </div>
 </div>
-            <h2 className="titulo-accesos">Accesos rápidos</h2>
-<div className="tarjetas accesos-rapidos">
-              <button onClick={() => setSeccion('trabajadores')}>
-                <Users size={32} />
-                <h2>Trabajadores</h2>
-                <p>Administración de personal</p>
-              </button>
-
-              <button onClick={() => setSeccion('credenciales')}>
-                <QrCode size={32} />
-                <h2>Credenciales QR</h2>
-                <p>Identificación digital</p>
-              </button>
-
-              <button onClick={() => setSeccion('fotografias')}>
-                <Camera size={32} />
-                <h2>Fotografías</h2>
-                <p>Imágenes de trabajadores</p>
-              </button>
-
-              <button onClick={() => setSeccion('auditoria')}>
-                <ClipboardList size={32} />
-                <h2>Auditoría</h2>
-                <p>Registro de actividades</p>
-              </button>
-            </div>
+            
           </>
         )}
 

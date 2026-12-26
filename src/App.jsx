@@ -1031,7 +1031,11 @@ if (new URLSearchParams(window.location.search).has('token')) {
       </head>
       <body>
         <div class="tarjeta">
-          <div class="empresa">RUTAS DE CHILE</div>
+          <img
+  src="https://rutas-de-chile1-992a.vercel.app/logo-rutas-chile.png"
+  class="logo"
+  alt="RUTAS DE CHILE"
+/>
           <img id="foto" class="foto">
           <div id="nombre" class="nombre"></div>
           <div id="rut" class="dato"></div>

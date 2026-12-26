@@ -968,10 +968,13 @@ if (new URLSearchParams(window.location.search).has('token')) {
   print-color-adjust: exact;
 }
           .empresa {
-            font-size: 11px;
-            font-weight: bold;
-            margin-bottom: 1.5mm;
-          }
+            .empresa {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 2mm;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
           .foto {
             width: 22mm;
             height: 23mm;

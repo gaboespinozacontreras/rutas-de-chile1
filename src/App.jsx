@@ -271,6 +271,34 @@ async function registrarAuditoria(accion, detalle = {}) {
     console.error('Error en auditoría:', error);
   }
 }
+ // Eliminar fotografía de trabajador
+async function eliminarFotografia(trabajador) {
+  const confirmar = window.confirm(
+    `¿Eliminar la fotografía de ${trabajador.nombre}?`
+  )
+
+  if (!confirmar) return
+
+  const { error } = await supabase
+    .from('trabajadores')
+    .update({ fotografia: null })
+    .eq('id', trabajador.id)
+
+  if (error) {
+    alert('No se pudo eliminar la fotografía: ' + error.message)
+    return
+  }
+
+  setTrabajadores(prev =>
+    prev.map(t =>
+      t.id === trabajador.id
+        ? { ...t, fotografia: null }
+        : t
+    )
+  )
+
+  alert('Fotografía eliminada correctamente')
+} 
   // Abrir formulario edición
   function editarTrabajador(trabajador) {
     setFormulario({

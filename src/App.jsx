@@ -964,11 +964,13 @@ if (new URLSearchParams(window.location.search).has('token')) {
     height: 85.60mm;
     padding: 2mm;
     background: linear-gradient(
-  90deg,
-  #ef0205 0%,
-  #b40741 48%,
-  #012b88 100%
-) !important;
+  110deg,
+  #f00016 0%,
+  #d00046 32%,
+  #850078 55%,
+  #0039a6 78%,
+  #002b82 100%
+) !important;00
     color: white !important;
     text-align: center;
     display: flex;

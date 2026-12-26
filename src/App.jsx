@@ -925,6 +925,118 @@ if (new URLSearchParams(window.location.search).has('token')) {
   value={enlace}
   size={150}
 />
+<button
+  className="boton-principal"
+  onClick={() => {
+    const qr = document.getElementById(`qr-pvc-${trabajador.id}`);
+    const ventana = window.open('', '_blank', 'width=500,height=700');
+
+    if (!ventana || !qr) {
+      alert('No se pudo abrir la impresión. Permite las ventanas emergentes.');
+      return;
+    }
+
+    ventana.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Credencial RUTAS DE CHILE</title>
+        <style>
+          @page {
+            size: 53.98mm 85.60mm;
+            margin: 0;
+          }
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+          }
+          .tarjeta {
+            width: 53.98mm;
+            height: 85.60mm;
+            padding: 4mm;
+            background: #102b50;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+          }
+          .empresa {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 3mm;
+          }
+          .foto {
+            width: 25mm;
+            height: 27mm;
+            object-fit: cover;
+            border: 2px solid white;
+            border-radius: 4px;
+          }
+          .nombre {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 3mm;
+          }
+          .dato {
+            font-size: 9px;
+            margin: 2mm 0;
+          }
+          .qr {
+            background: white;
+            display: inline-block;
+            padding: 2mm;
+            margin-top: 2mm;
+          }
+          .qr svg {
+            width: 23mm;
+            height: 23mm;
+          }
+          .pie {
+            font-size: 7px;
+            margin-top: 1mm;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="tarjeta">
+          <div class="empresa">RUTAS DE CHILE</div>
+          <img id="foto" class="foto">
+          <div id="nombre" class="nombre"></div>
+          <div id="rut" class="dato"></div>
+          <div id="cargo" class="dato"></div>
+          <div id="patente" class="dato"></div>
+          <div id="qr" class="qr"></div>
+          <div class="pie">Credencial de identificación</div>
+        </div>
+      </body>
+      </html>
+    `);
+
+    ventana.document.close();
+
+    const doc = ventana.document;
+    doc.getElementById('nombre').textContent = trabajador.nombre || '';
+    doc.getElementById('rut').textContent = 'RUT: ' + (trabajador.rut || '');
+    doc.getElementById('cargo').textContent = 'Cargo: ' + (trabajador.cargo || '');
+    doc.getElementById('patente').textContent = 'Patente: ' + (trabajador.patente || 'No registrada');
+
+    const foto = doc.getElementById('foto');
+    if (trabajador.fotografia) {
+      foto.src = trabajador.fotografia;
+    } else {
+      foto.style.display = 'none';
+    }
+
+    doc.getElementById('qr').innerHTML = qr.outerHTML;
+
+    setTimeout(() => {
+      ventana.focus();
+      ventana.print();
+    }, 1000);
+  }}
+>
+  Imprimir credencial PVC
+</button> 
                     <p>Credencial generada</p>
                     
 {!credencial.revocada ? (

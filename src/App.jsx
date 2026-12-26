@@ -986,8 +986,8 @@ if (new URLSearchParams(window.location.search).has('token')) {
           .qr {
             background: white;
             display: inline-block;
-            padding: 2mm;
-            margin-top: 2mm;
+            padding: 1mm;
+            margin-top: 1mm;
           }
           .qr svg {
   width: 19mm;

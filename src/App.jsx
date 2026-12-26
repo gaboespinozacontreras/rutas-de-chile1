@@ -952,14 +952,16 @@ if (new URLSearchParams(window.location.search).has('token')) {
             font-family: Arial, sans-serif;
           }
           .tarjeta {
-            width: 53.98mm;
-            height: 85.60mm;
-            padding: 4mm;
-            background: #102b50;
-            color: white;
-            text-align: center;
-            overflow: hidden;
-          }
+  width: 53.98mm;
+  height: 85.60mm;
+  padding: 4mm;
+  background: #102b50 !important;
+  color: white !important;
+  text-align: center;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
           .empresa {
             font-size: 15px;
             font-weight: bold;

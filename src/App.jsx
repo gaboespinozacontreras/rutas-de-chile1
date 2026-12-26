@@ -297,8 +297,23 @@ async function eliminarFotografia(trabajador) {
     )
   )
 
+  // Eliminar también el archivo del almacenamiento
+  const marcador = '/fotos-trabajadores/'
+  const ruta = trabajador.fotografia?.split(marcador)[1]
+
+  if (ruta) {
+    const { error: errorStorage } = await supabase.storage
+      .from('fotos-trabajadores')
+      .remove([decodeURIComponent(ruta)])
+
+    if (errorStorage) {
+      alert('La foto se quitó del trabajador, pero no se pudo borrar el archivo almacenado.')
+      return
+    }
+  }
+
   alert('Fotografía eliminada correctamente')
-} 
+}
   // Abrir formulario edición
   function editarTrabajador(trabajador) {
     setFormulario({

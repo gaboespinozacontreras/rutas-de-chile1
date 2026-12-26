@@ -933,7 +933,7 @@ await registrarAuditoria('CREDENCIAL_CREADA', {
     ) : (
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
         gap: '16px'
       }}>
         {trabajadores.filter(t => t.fotografia).map(t => (

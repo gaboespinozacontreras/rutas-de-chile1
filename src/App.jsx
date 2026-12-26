@@ -942,70 +942,89 @@ if (new URLSearchParams(window.location.search).has('token')) {
       <head>
         <title>Credencial RUTAS DE CHILE</title>
         <style>
-          @page {
-            size: 53.98mm 85.60mm;
-            margin: 0;
-          }
-          * { box-sizing: border-box; }
-          body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-          }
-          .tarjeta {
-  width: 53.98mm;
-  height: 85.60mm;
-  padding: 2mm;
-  background: linear-gradient(
-  115deg,
-  #e50920 0%,
-  #b01865 48%,
-  #0646a8 100%
-) !important;
-  color: white !important;
-  text-align: center;
-  overflow: hidden;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-          .empresa {
-            .empresa {
-  font-size: 15px;
-  font-weight: 800;
-  margin-bottom: 2mm;
-  text-align: center;
-  letter-spacing: 0.5px;
-}
-          .foto {
-            width: 22mm;
-            height: 23mm;
-            object-fit: cover;
-            border: 2px solid white;
-            border-radius: 4px;
-          }
-          .nombre {
-            font-size: 10px;
-            font-weight: bold;
-            margin-top: 1.5mm;
-          }
-          .dato {
-            font-size: 7px;
-            margin: 1.5mm 0;
-          }
-          .qr {
-            background: white;
-            display: inline-block;
-            padding: 0.5mm;
-            margin-top: 1mm;
-          }
-          .qr svg {
-  width: 18mm;
-  height: 18mm;
-}
-          .pie {
-            font-size: 6px;
-            margin-top: 0.5mm;
-          }
-        </style>
+  @page {
+    size: 53.98mm 85.60mm;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    width: 53.98mm;
+    height: 85.60mm;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .tarjeta {
+    width: 53.98mm;
+    height: 85.60mm;
+    padding: 2mm;
+    background: linear-gradient(
+      115deg,
+      #e50920 0%,
+      #b01865 48%,
+      #0646a8 100%
+    ) !important;
+    color: white !important;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .empresa {
+    width: 100%;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin-bottom: 2mm;
+  }
+
+  .foto {
+    width: 22mm;
+    height: 23mm;
+    object-fit: cover;
+    border: 2px solid white;
+    border-radius: 4px;
+  }
+
+  .nombre {
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 1.5mm;
+  }
+
+  .dato {
+    font-size: 7px;
+    margin: 1.5mm 0;
+  }
+
+  .qr {
+    background: white;
+    display: inline-block;
+    padding: 0.5mm;
+    margin-top: 1mm;
+  }
+
+  .qr svg {
+    width: 18mm;
+    height: 18mm;
+  }
+
+  .pie {
+    font-size: 6px;
+    font-weight: bold;
+    margin-top: 0.5mm;
+  }
+</style>
       </head>
       <body>
         <div class="tarjeta">

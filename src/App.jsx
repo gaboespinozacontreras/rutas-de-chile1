@@ -1040,7 +1040,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
           <div id="nombre" class="nombre"></div>
           <div id="rut" class="dato"></div>
           <div id="cargo" class="dato"></div>
-          <div id="patente" class="dato"></div>
+        
           <div id="qr" class="qr"></div>
           <div class="pie">PROVEEDOR DE TRANSPORTE</div>
         </div>

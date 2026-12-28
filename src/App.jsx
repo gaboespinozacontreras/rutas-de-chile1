@@ -967,11 +967,11 @@ if (new URLSearchParams(window.location.search).has('token')) {
     border-radius: 3mm;
     background: linear-gradient(
   to right,
-  #ff001e 0%,
-  #ff007f 25%,
-  #c000ff 50%,
+  #d90020 0%,
+  #f00070 25%,
+  #b000e8 50%,
   #174bff 75%,
-  #0033ff 100%
+  #0033d9 100%
 ) !important;
     color: white !important;
     text-transform: uppercase;
@@ -1009,7 +1009,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   font-size: 10px;
   font-weight: 900;
   line-height: 1.05;
-  margin-top: 3mm;
+  margin-top: 5mm;
   margin-bottom: 0;
   overflow-wrap: anywhere;
   text-align: center;

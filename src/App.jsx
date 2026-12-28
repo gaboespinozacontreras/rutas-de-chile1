@@ -1004,12 +1004,14 @@ if (new URLSearchParams(window.location.search).has('token')) {
   }
 
   .nombre {
-    max-width: 100%;
-    font-size: 9px;
-    font-weight: bold;
-    margin-top: 1mm;
-    overflow-wrap: anywhere;
-  }
+  max-width: 100%;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-top: 1mm;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
 
   .dato {
     font-size: 6px;
@@ -1018,12 +1020,12 @@ if (new URLSearchParams(window.location.search).has('token')) {
   }
 
   .qr {
-    background: white;
-    display: inline-block;
-    padding: 0.5mm;
-    margin-top: 1mm;
-    flex: 0 0 auto;
-  }
+  background: white;
+  display: inline-block;
+  padding: 0.5mm;
+  margin-top: 3mm;
+  flex: 0 0 auto;
+}
 
   .qr svg {
     display: block;

@@ -1075,7 +1075,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
     ventana.document.close();
 
     const doc = ventana.document;
-    doc.getElementById('nombre').textContent = trabajador.nombre || '';
+    doc.getElementById('nombre').innerHTML = 'JOSÉ GABRIEL<br>ESPINOZA CONTRERAS';
     doc.getElementById('rut').textContent = 'RUT: ' + (trabajador.rut || '');
     doc.getElementById('cargo').textContent = 'Cargo: ' + (trabajador.cargo || '');
   

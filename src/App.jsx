@@ -1037,7 +1037,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
 
   .pie {
     font-size: 6px;
-    font-weight: bold;
+    font-weight: 900;
     margin-top: 0.8mm;
   }
 

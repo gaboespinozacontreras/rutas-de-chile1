@@ -1014,10 +1014,12 @@ if (new URLSearchParams(window.location.search).has('token')) {
 }
 
   .dato {
-    font-size: 6px;
-    margin: 0.8mm 0;
-    line-height: 1.2;
-  }
+  font-size: 6px;
+  font-weight: 900;
+  margin: 0.8mm 0;
+  line-height: 1.2;
+  text-align: center;
+}
 
   .qr {
   background: white;

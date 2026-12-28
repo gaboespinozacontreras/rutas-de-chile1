@@ -974,6 +974,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
       #002b82 100%
     ) !important;
     color: white !important;
+    text-transform: uppercase;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -1005,19 +1006,20 @@ if (new URLSearchParams(window.location.search).has('token')) {
 
   .nombre {
   max-width: 100%;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 900;
-  line-height: 1.3;
-  margin-top: 1mm;
+  line-height: 1.05;
+  margin-top: 0.5mm;
+  margin-bottom: 0;
   overflow-wrap: anywhere;
   text-align: center;
 }
 
   .dato {
-  font-size: 6px;
+  font-size: 8px;
   font-weight: 900;
-  margin: 0.8mm 0;
-  line-height: 1.2;
+  line-height: 1.05;
+  margin: 0.3mm 0;
   text-align: center;
 }
 

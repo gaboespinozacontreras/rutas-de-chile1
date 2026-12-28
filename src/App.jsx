@@ -966,13 +966,13 @@ if (new URLSearchParams(window.location.search).has('token')) {
     padding: 2mm;
     border-radius: 3mm;
     background: linear-gradient(
-      110deg,
-      #f00016 0%,
-      #d00046 32%,
-      #850078 55%,
-      #0039a6 78%,
-      #002b82 100%
-    ) !important;
+  to right,
+  #ff001e 0%,
+  #ff007f 25%,
+  #c000ff 50%,
+  #174bff 75%,
+  #0033ff 100%
+) !important;
     color: white !important;
     text-transform: uppercase;
     text-align: center;

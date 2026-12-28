@@ -989,7 +989,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
     object-fit: contain;
     display: block;
     margin: 0 auto 1mm;
-    background: #000000;
+
     border-radius: 2mm;
     flex: 0 0 auto;
   }

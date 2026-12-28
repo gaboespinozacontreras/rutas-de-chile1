@@ -941,7 +941,8 @@ if (new URLSearchParams(window.location.search).has('token')) {
       <html>
       <head>
         <title>Credencial RUTAS DE CHILE</title>
-        <style>
+
+<style>
   @page {
     size: 53.98mm 85.60mm;
     margin: 0;
@@ -963,14 +964,15 @@ if (new URLSearchParams(window.location.search).has('token')) {
     width: 53.98mm;
     height: 85.60mm;
     padding: 2mm;
+    border-radius: 3mm;
     background: linear-gradient(
-  110deg,
-  #f00016 0%,
-  #d00046 32%,
-  #850078 55%,
-  #0039a6 78%,
-  #002b82 100%
-) !important;
+      110deg,
+      #f00016 0%,
+      #d00046 32%,
+      #850078 55%,
+      #0039a6 78%,
+      #002b82 100%
+    ) !important;
     color: white !important;
     text-align: center;
     display: flex;
@@ -982,32 +984,37 @@ if (new URLSearchParams(window.location.search).has('token')) {
   }
 
   .logo {
-  width: 34mm;
-  height: 25mm;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 2mm;
-  background: #000000;
-  border-radius: 3px;
-}
+    width: 32mm;
+    height: 14mm;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 1mm;
+    background: #000000;
+    border-radius: 2mm;
+    flex: 0 0 auto;
+  }
 
   .foto {
     width: 22mm;
-    height: 23mm;
+    height: 19mm;
     object-fit: cover;
-    border: 2px solid white;
-    border-radius: 4px;
+    border: 1.5px solid white;
+    border-radius: 2mm;
+    flex: 0 0 auto;
   }
 
   .nombre {
-    font-size: 10px;
+    max-width: 100%;
+    font-size: 9px;
     font-weight: bold;
-    margin-top: 1.5mm;
+    margin-top: 1mm;
+    overflow-wrap: anywhere;
   }
 
   .dato {
-    font-size: 7px;
-    margin: 1.5mm 0;
+    font-size: 6px;
+    margin: 0.8mm 0;
+    line-height: 1.2;
   }
 
   .qr {
@@ -1015,19 +1022,36 @@ if (new URLSearchParams(window.location.search).has('token')) {
     display: inline-block;
     padding: 0.5mm;
     margin-top: 1mm;
+    flex: 0 0 auto;
   }
 
   .qr svg {
-    width: 18mm;
-    height: 18mm;
+    display: block;
+    width: 15mm;
+    height: 15mm;
   }
 
   .pie {
     font-size: 6px;
     font-weight: bold;
-    margin-top: 0.5mm;
+    margin-top: 0.8mm;
+  }
+
+  @media print {
+    html, body {
+      width: 53.98mm;
+      height: 85.60mm;
+      margin: 0;
+    }
+
+    .tarjeta {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
   }
 </style>
+
+
       </head>
       <body>
         <div class="tarjeta">

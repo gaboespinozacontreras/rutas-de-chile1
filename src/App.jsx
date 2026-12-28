@@ -970,7 +970,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   #850078 55%,
   #0039a6 78%,
   #002b82 100%
-) !important;00
+) !important;
     color: white !important;
     text-align: center;
     display: flex;

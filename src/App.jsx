@@ -1009,7 +1009,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   font-size: 10px;
   font-weight: 900;
   line-height: 1.05;
-  margin-top: 0.5mm;
+  margin-top: 3mm;
   margin-bottom: 0;
   overflow-wrap: anywhere;
   text-align: center;
@@ -1026,16 +1026,16 @@ if (new URLSearchParams(window.location.search).has('token')) {
   .qr {
   background: white;
   display: inline-block;
-  padding: 0.5mm;
+  padding: 0.7mm;
   margin-top: 3mm;
   flex: 0 0 auto;
 }
 
   .qr svg {
-    display: block;
-    width: 15mm;
-    height: 15mm;
-  }
+  display: block;
+  width: 19mm;
+  height: 19mm;
+}
 
   .pie {
     font-size: 6px;

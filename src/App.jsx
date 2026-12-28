@@ -996,13 +996,13 @@ if (new URLSearchParams(window.location.search).has('token')) {
   }
 
   .foto {
-    width: 22mm;
-    height: 19mm;
-    object-fit: cover;
-    border: 1.5px solid white;
-    border-radius: 2mm;
-    flex: 0 0 auto;
-  }
+  width: 21mm;
+  height: 25mm;
+  object-fit: cover;
+  border: 1.5px solid white;
+  border-radius: 2mm;
+  flex: 0 0 auto;
+}
 
   .nombre {
   max-width: 100%;

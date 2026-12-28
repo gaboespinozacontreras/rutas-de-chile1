@@ -1054,7 +1054,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
     doc.getElementById('nombre').textContent = trabajador.nombre || '';
     doc.getElementById('rut').textContent = 'RUT: ' + (trabajador.rut || '');
     doc.getElementById('cargo').textContent = 'Cargo: ' + (trabajador.cargo || '');
-    doc.getElementById('patente').textContent = 'Patente: ' + (trabajador.patente || 'No registrada');
+  
 
     const foto = doc.getElementById('foto');
     if (trabajador.fotografia) {

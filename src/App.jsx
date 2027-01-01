@@ -985,15 +985,16 @@ if (new URLSearchParams(window.location.search).has('token')) {
   }
 
   .logo {
-    width: 42mm;
-    height: 14mm;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 1mm;
+  width: 42mm;
+  height: 14mm;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1mm;
 
-    border-radius: 2mm;
-    flex: 0 0 auto;
-  }
+  border: 1.5px solid white;
+  border-radius: 2mm;
+  flex: 0 0 auto;
+}
 
   .foto {
   width: 21mm;

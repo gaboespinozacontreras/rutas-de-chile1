@@ -1031,21 +1031,21 @@ if (new URLSearchParams(window.location.search).has('token')) {
   background: white;
   display: inline-block;
   padding: 0.7mm;
-  margin-top: 2mm;
+  margin-top: 1.5mm;
   flex: 0 0 auto;
 }
 
-  .qr svg {
+.qr svg {
   display: block;
-  width: 19mm;
-  height: 19mm;
+  width: 16mm;
+  height: 16mm;
 }
 
   .pie {
-    font-size: 6px;
-    font-weight: 900;
-    margin-top: 0.3mm;
-  }
+  font-size: 5.5px;
+  font-weight: 900;
+  margin-top: 0.5mm;
+}
 
   @media print {
     html, body {

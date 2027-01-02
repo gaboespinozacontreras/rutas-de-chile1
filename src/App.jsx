@@ -1099,10 +1099,61 @@ if (new URLSearchParams(window.location.search).has('token')) {
 
     doc.getElementById('qr').innerHTML = qr.outerHTML;
 
-    setTimeout(() => {
-      ventana.focus();
-      ventana.print();
-    }, 2000);
+    const tarjeta = doc.querySelector('.tarjeta');
+
+const imagenes = Array.from(
+  tarjeta.querySelectorAll('img')
+);
+
+await Promise.all(
+  imagenes.map(img => new Promise(resolve => {
+    if (img.complete) {
+      resolve();
+      return;
+    }
+
+    img.onload = resolve;
+    img.onerror = resolve;
+  }))
+);
+
+try {
+  const canvas = await html2canvas(tarjeta, {
+    scale: 4,
+    useCORS: true,
+    allowTaint: false,
+    backgroundColor: null
+  });
+
+  const pdf = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: [53.98, 85.60],
+    compress: true
+  });
+
+  pdf.addImage(
+    canvas.toDataURL('image/png'),
+    'PNG',
+    0,
+    0,
+    53.98,
+    85.60
+  );
+
+  const nombreArchivo =
+    `credencial-${(trabajador.nombre || 'trabajador')
+      .replace(/[^a-z0-9]+/gi, '-')
+      .toLowerCase()}.pdf`;
+
+  pdf.save(nombreArchivo);
+
+  ventana.close();
+
+} catch (error) {
+  console.error('Error al generar PDF:', error);
+  alert('No se pudo generar el PDF. Inténtalo nuevamente.');
+}
   }}
 >
   Imprimir credencial PVC

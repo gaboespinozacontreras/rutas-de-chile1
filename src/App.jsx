@@ -1013,7 +1013,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   font-size: 10px;
   font-weight: 900;
   line-height: 1.05;
-  margin-top: 7mm;
+  margin-top: 3mm;
   margin-bottom: 0;
   overflow-wrap: anywhere;
   text-align: center;
@@ -1031,7 +1031,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   background: white;
   display: inline-block;
   padding: 0.7mm;
-  margin-top: 3mm;
+  margin-top: 2mm;
   flex: 0 0 auto;
 }
 
@@ -1044,7 +1044,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   .pie {
     font-size: 6px;
     font-weight: 900;
-    margin-top: 0.8mm;
+    margin-top: 0.3mm;
   }
 
   @media print {

@@ -1069,7 +1069,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   alt="RUTAS DE CHILE"
 />
           <img id="foto" class="foto">
-          <div id="nombre" class="ooolnombre"></div>
+          <div id="nombre" class="nombre"></div>
           <div id="rut" class="dato"></div>
           <div id="cargo" class="dato"></div>
         

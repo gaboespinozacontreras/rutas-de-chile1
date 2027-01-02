@@ -1128,7 +1128,7 @@ try {
   const pdf = new jsPDF({
   orientation: 'portrait',
   unit: 'mm',
-  format: 'credit-card',
+  format: [53.98, 85.60],
   compress: true
 });
 

@@ -1031,7 +1031,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   background: white;
   display: inline-block;
   padding: 0.7mm;
-  margin-top: 1.5mm;
+  margin-top: 3mm;
   flex: 0 0 auto;
 }
 

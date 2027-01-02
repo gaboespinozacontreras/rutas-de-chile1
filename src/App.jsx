@@ -929,7 +929,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
 />
 <button
   className="boton-principal"
-  onClick={() => {
+  onClick={async () => {
     const qr = document.getElementById(`qr-pvc-${trabajador.id}`);
     const ventana = window.open('', '_blank', 'width=500,height=700');
 

@@ -1011,7 +1011,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   font-size: 10px;
   font-weight: 900;
   line-height: 1.05;
-  margin-top: 9mm;
+  margin-top: 7mm;
   margin-bottom: 0;
   overflow-wrap: anywhere;
   text-align: center;
@@ -1100,7 +1100,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
     setTimeout(() => {
       ventana.focus();
       ventana.print();
-    }, 1000);
+    }, 2000);
   }}
 >
   Imprimir credencial PVC

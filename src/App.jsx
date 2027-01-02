@@ -992,7 +992,7 @@ if (new URLSearchParams(window.location.search).has('token')) {
   margin: 0 auto 1mm;
 
 
-  border-radius: 3mm;
+  border-radius: 4mm;
   flex: 0 0 auto;
 }
 

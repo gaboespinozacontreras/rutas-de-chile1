@@ -1126,11 +1126,11 @@ try {
   });
 
   const pdf = new jsPDF({
-    orientation: 'portrait',
-    unit: 'mm',
-    format: [53.98, 85.60],
-    compress: true
-  });
+  orientation: 'portrait',
+  unit: 'mm',
+  format: 'credit-card',
+  compress: true
+});
 
   pdf.addImage(
     canvas.toDataURL('image/png'),
